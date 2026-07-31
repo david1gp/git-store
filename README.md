@@ -10,7 +10,7 @@ This library is the thin layer that makes a directory of JSON files behave like 
 
 - **Every write is a commit.** No separate "save" and "commit" step, so history can never drift from the files on disk.
 - **Validated reads.** Files are parsed and checked against a valibot schema, so corrupt or hand-edited data surfaces as an error instead of a runtime surprise.
-- **Path traversal is rejected.** Relative paths are checked before touching the filesystem, so a caller-supplied name like `../../etc/passwd` cannot escape the store.
+- **Path traversal is rejected.** Relative paths are checked before touching the filesystem, so a caller-supplied name like `../../outside.json` cannot escape the store.
 - **No shell injection.** Git runs via `Bun.spawn` with an argv array — never string interpolation into a shell.
 - **Never throws.** Every fallible function returns a `Result` from `@adaptive-ds/result`.
 
