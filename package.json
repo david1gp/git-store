@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "scripts": {
     "build": "rm -rf ./dist && bun tsc -p ./tsconfig.lib.json",
+    "prepare": "bun run build",
     "test": "bun test",
     "test:w": "bun test --watch",
     "release": "bash ./ops/release.sh",
