@@ -50,17 +50,17 @@ const log = await gitStoreHistory(store, "items/hello.json", 10)
 
 ## API
 
-| function | returns | notes |
-| --- | --- | --- |
-| `gitStoreOpen(options)` | `GitStore` | mkdir + `git init` if needed; sets local author config |
-| `gitStoreWrite(store, relPath, data, message)` | `string` | writes pretty JSON, `git add`, commit; returns sha |
-| `gitStoreRead(store, relPath, schema)` | `T` | reads, parses, validates with valibot |
-| `gitStoreDelete(store, relPath, message)` | `string` | `git rm` + commit; returns sha |
-| `gitStoreList(store, subDir?)` | `string[]` | recursive `.json` paths, sorted, `.git` excluded |
-| `gitStoreCommit(store, message)` | `string` | commits pending changes; `""` if nothing to commit |
-| `gitStoreHistory(store, relPath?, limit?)` | `GitStoreCommitInfo[]` | `{ sha, date, author, message }` |
-| `gitStorePathIsSafe(relPath)` | `string` | rejects absolute paths, `..` segments, null bytes |
-| `gitStoreRun(store, args)` | `string` | escape hatch: run arbitrary git argv in the store |
+| function                                       | returns                | notes                                                  |
+| ---------------------------------------------- | ---------------------- | ------------------------------------------------------ |
+| `gitStoreOpen(options)`                        | `GitStore`             | mkdir + `git init` if needed; sets local author config |
+| `gitStoreWrite(store, relPath, data, message)` | `string`               | writes pretty JSON, `git add`, commit; returns sha     |
+| `gitStoreRead(store, relPath, schema)`         | `T`                    | reads, parses, validates with valibot                  |
+| `gitStoreDelete(store, relPath, message)`      | `string`               | `git rm` + commit; returns sha                         |
+| `gitStoreList(store, subDir?)`                 | `string[]`             | recursive `.json` paths, sorted, `.git` excluded       |
+| `gitStoreCommit(store, message)`               | `string`               | commits pending changes; `""` if nothing to commit     |
+| `gitStoreHistory(store, relPath?, limit?)`     | `GitStoreCommitInfo[]` | `{ sha, date, author, message }`                       |
+| `gitStorePathIsSafe(relPath)`                  | `string`               | rejects absolute paths, `..` segments, null bytes      |
+| `gitStoreRun(store, args)`                     | `string`               | escape hatch: run arbitrary git argv in the store      |
 
 Set `autoPush: true` to `git push origin <branch>` after each commit; a failing push is returned as an error.
 
