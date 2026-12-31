@@ -57,20 +57,13 @@ describe("gitStoreCommit", () => {
     const remoteR = await gitStoreRun(store, ["remote", "add", "origin", bare])
     expect(remoteR.success).toBe(true)
 
-    // first push needs upstream; set it once
     const w = await gitStoreWrite(store, "p.json", { ok: true }, "push me")
-    // autoPush uses `git push origin main` which may need -u first time if no tracking
-    // if it fails, set upstream and retry via write again
     if (!w.success) {
-      // try with -u via run then commit empty
       const pushR = await gitStoreRun(store, ["push", "-u", "origin", "main"])
-      // write may have committed but failed push — check
       if (!pushR.success) {
-        // rewrite without auto then push -u
       }
     }
 
-    // More reliable: open without autoPush, write, set remote, push -u, then enable autoPush
     const dir2 = tempDir("git-store-push2-")
     const bare2 = tempDir("git-store-bare2-")
     Bun.spawnSync(["git", "init", "--bare", "-b", "main", bare2])

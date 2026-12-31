@@ -15,7 +15,6 @@ export async function gitStoreHistory(
 
   const logR = await gitStoreRun(store, args)
   if (!logR.success) {
-    // empty repo has no commits — git log fails
     if (
       logR.errorMessage.includes("does not have any commits") ||
       logR.errorMessage.includes("bad revision") ||
